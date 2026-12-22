@@ -1,0 +1,10 @@
+streamlit>=1.57
+joblib>=1.4
+numpy>=1.26,<2.4
+pandas>=2.2
+scikit-learn==1.6.1
+scikit-image>=0.22
+opencv-python-headless>=4.10
+Pillow>=10.4
+torch>=2.5
+torchvision>=0.20
