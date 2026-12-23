@@ -1,0 +1,70 @@
+{
+  "name": "screen-activity-tracker-desktop",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "npm run build:electron && concurrently -k \"npm:dev:desktop\" \"npm:dev:model\"",
+    "dev:desktop": "concurrently -k \"vite --host 127.0.0.1 --port 5173 --strictPort\" \"wait-on http://127.0.0.1:5173 http://127.0.0.1:8001/health && electron .\"",
+    "dev:model": "..\\..\\..\\.venv\\Scripts\\python.exe -m uvicorn model_api:app --app-dir ..\\..\\.. --host 127.0.0.1 --port 8001",
+    "build:electron": "tsc -p tsconfig.node.json",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "package:win": "npm run build && electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.screenactivitytracker.desktop",
+    "productName": "Screen Activity Tracker",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "overrides": {
+    "@electron/osx-sign": {
+      "plist": "^5.0.1"
+    },
+    "@electron/universal": {
+      "plist": "^5.0.1"
+    },
+    "app-builder-lib": {
+      "plist": "^5.0.1",
+      "semver": "^7.8.6",
+      "tar": "^8.1.12"
+    },
+    "node-gyp": {
+      "tar": "^8.1.12"
+    }
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "oxlint": "^1.98.0",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5",
+    "wait-on": "^9.5.1"
+  }
+}
